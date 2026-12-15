@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hodoki-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiHodoki",
+  "ontologySha256": "af932a8d165003aa149fd3b5934e9e2194db87b30f664d831670b9fefd06951d",
+  "ontologyMetadataSha256": "66ccea4a87ddcec54a0820d6f00d415716d2c221c08916f301ab27281145b346",
+  "sdkTreeSha256": "e01ae72bd3490232e952de433770230aabef0a788abb169f8a2b690d8dc34a1d",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "0569d4baa4d8839b74a8d73b876b33902d76a2590430cb53459fa62aaf25786a"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "32045f0d3bcb79866d0ba0664474566a9bf18d5ccd067005d30b19b7622f97df"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "88810c06505e59813152e9fd0fa03cee9a5450284beff887448eef9ad8904645"
+    },
+    {
+      "path": "sdk/ontology/actions/approveDeconstructionReview.ts",
+      "sha256": "615822c36c1a0d3cf6c24b18a72937bff704f33dcfe7d96fabb9d45e7e5e15b6"
+    },
+    {
+      "path": "sdk/ontology/actions/attestShredOutput.ts",
+      "sha256": "931abaf960ec5a0a741c977e41f8b3ccbc625ad10f255c3de291eda3cdc2e95b"
+    },
+    {
+      "path": "sdk/ontology/actions/catalogHarvestedPart.ts",
+      "sha256": "b8ebe419eb09401b875b1ed4b92222b16a45c3038bbe9cd84cdaea10d65806d8"
+    },
+    {
+      "path": "sdk/ontology/actions/certifyDepollution.ts",
+      "sha256": "1c467004f198b3f2483112dabac7fdfd49c0ce942e76b5a9292de432ebf9b7bb"
+    },
+    {
+      "path": "sdk/ontology/actions/executeDataWipe.ts",
+      "sha256": "7b507c990cb17a66083769b54fe4bc1f5d471d1bf498acbe532ff4f805f1b829"
+    },
+    {
+      "path": "sdk/ontology/actions/registerElvIntake.ts",
+      "sha256": "236a3400bc243d920dc01c808395c22185a0138997a9b7707084b517c0f048b6"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "6d969a9ead3404e7f136d0a3f52d977405019b69da0d66665a5950bfadb68cb2"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "5a380b25870d8c48402a303b08b0b6ba28bcc869618fd1b35f13a8615ed36ae5"
+    },
+    {
+      "path": "sdk/ontology/objects/DataWipeAttestation.ts",
+      "sha256": "3b3517e1d06b3fc083f9a737622275a2d80b64fc570ab7c87f72f23e7cc089e4"
+    },
+    {
+      "path": "sdk/ontology/objects/DepollutionAttestation.ts",
+      "sha256": "4f10c38bc0893e0d5cc1c7c4e388559e5254348d4d8e39294e74d5c6a80f8e76"
+    },
+    {
+      "path": "sdk/ontology/objects/ElvIntakeRecord.ts",
+      "sha256": "59013d3e95857449aff3d506537208f104eea67c8beae5f6ec9d3969bceb7744"
+    },
+    {
+      "path": "sdk/ontology/objects/PartsHarvestCatalog.ts",
+      "sha256": "51e970e5365ff59f8bb8e1d7a491d39619f0ba48a2a774af722b6292090ad7a0"
+    },
+    {
+      "path": "sdk/ontology/objects/ShredOutputAttestation.ts",
+      "sha256": "90cb0e55bdc58d73a15792043d942fef4990abf7b4e799c2e8fe01e04d73c491"
+    },
+    {
+      "path": "sdk/ontology/objects/SilenDeconstructionReview.ts",
+      "sha256": "3ca15a98fce7574bd3b04102b7fd7a36824411f3836acf2e2b6af75cdc10f68e"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
