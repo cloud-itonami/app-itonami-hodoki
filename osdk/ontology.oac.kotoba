@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-hodoki
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.hodokielvrecovery.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-hodoki")
+  (:iri-base "https://itonami.cloud/ns/hodoki-elv-recovery#")
+
+  (class :hodoki-elv-recovery/ElvIntakeRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:hodoki-elv-recovery/DomainGovernedArtifact])
+    (:primary-key :hodoki-elv-recovery/entityId)
+    (:required [:hodoki-elv-recovery/entityId :hodoki-elv-recovery/vin :hodoki-elv-recovery/modelYear :hodoki-elv-recovery/intakeTimestamp :hodoki-elv-recovery/intakeAuditPassed])
+    (:invariant "Every ElvIntakeRecord must have a valid VIN and a passed intakeAuditPassed flag before depollution can begin.")
+    (:meaning "Gatekeeper for ELV intake validation and audit initiation"))
+
+  (class :hodoki-elv-recovery/DepollutionAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:hodoki-elv-recovery/DomainGovernedArtifact])
+    (:primary-key :hodoki-elv-recovery/entityId)
+    (:required [:hodoki-elv-recovery/entityId :hodoki-elv-recovery/fgasCaptureRate :hodoki-elv-recovery/pgmYieldRate :hodoki-elv-recovery/attestationTimestamp :hodoki-elv-recovery/batteryHandlingRef])
+    (:invariant "fgasCaptureRate and pgmYieldRate must both be ≥95.0 before a DepollutionAttestation is issued.")
+    (:meaning "Enforces regulatory thresholds for hazardous material removal"))
+
+  (class :hodoki-elv-recovery/PartsHarvestCatalog
+    (:extends [:kotoba/Resource])
+    (:implements [:hodoki-elv-recovery/DomainGovernedArtifact])
+    (:primary-key :hodoki-elv-recovery/entityId)
+    (:required [:hodoki-elv-recovery/entityId :hodoki-elv-recovery/partCategory :hodoki-elv-recovery/conditionGrade :hodoki-elv-recovery/harvestTimestamp :hodoki-elv-recovery/provenanceBinderRef])
+    (:invariant "Every PartsHarvestCatalog entry must have a non-null provenanceBinderRef linking to the provenance binder cell.")
+    (:meaning "Ensures right-to-repair traceability for all harvested components"))
+
+  (class :hodoki-elv-recovery/ShredOutputAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:hodoki-elv-recovery/DomainGovernedArtifact])
+    (:primary-key :hodoki-elv-recovery/entityId)
+    (:required [:hodoki-elv-recovery/entityId :hodoki-elv-recovery/materialRecoveryRate :hodoki-elv-recovery/shredTimestamp :hodoki-elv-recovery/bodyShredRef :hodoki-elv-recovery/seatTextileRecovered])
+    (:invariant "materialRecoveryRate must be ≥95.0 and seatTextileRecovered must be true for ShredOutputAttestation issuance.")
+    (:meaning "Validates material recovery rate compliance post-shredding"))
+
+  (class :hodoki-elv-recovery/DataWipeAttestation
+    (:extends [:kotoba/Resource])
+    (:implements [:hodoki-elv-recovery/DomainGovernedArtifact])
+    (:primary-key :hodoki-elv-recovery/entityId)
+    (:required [:hodoki-elv-recovery/entityId :hodoki-elv-recovery/wipeMethod :hodoki-elv-recovery/wipeTimestamp :hodoki-elv-recovery/wipeVerified])
+    (:invariant "A DataWipeAttestation with wipeVerified=true must exist for the ElvIntakeRecord before PartsHarvestCatalog entries are created.")
+    (:meaning "Enforces mandatory data wipe before any parts or material release"))
+
+  (class :hodoki-elv-recovery/SilenDeconstructionReview
+    (:extends [:kotoba/Resource])
+    (:implements [:hodoki-elv-recovery/DomainGovernedArtifact])
+    (:primary-key :hodoki-elv-recovery/entityId)
+    (:required [:hodoki-elv-recovery/entityId :hodoki-elv-recovery/catalystRecoveryRef :hodoki-elv-recovery/emissionsAuditRef :hodoki-elv-recovery/reviewTimestamp :hodoki-elv-recovery/reviewApproved])
+    (:invariant "SilenDeconstructionReview must have reviewApproved=true and both catalystRecoveryRef and emissionsAuditRef populated before shred attestatio")
+    (:meaning "Controls progression through silent deconstruction steps"))
+
+  (relation :hodoki-elv-recovery/elvIntakeToDepollution
+    (:from :hodoki-elv-recovery/ElvIntakeRecord)
+    (:to :hodoki-elv-recovery/DepollutionAttestation)
+    (:foreign-key :hodoki-elv-recovery/entityId))
+
+  (relation :hodoki-elv-recovery/depollutionToPartsHarvest
+    (:from :hodoki-elv-recovery/DepollutionAttestation)
+    (:to :hodoki-elv-recovery/PartsHarvestCatalog)
+    (:foreign-key :hodoki-elv-recovery/entityId))
+
+  (relation :hodoki-elv-recovery/partsHarvestToShred
+    (:from :hodoki-elv-recovery/PartsHarvestCatalog)
+    (:to :hodoki-elv-recovery/ShredOutputAttestation)
+    (:foreign-key :hodoki-elv-recovery/entityId))
+
+  (relation :hodoki-elv-recovery/elvIntakeToDataWipe
+    (:from :hodoki-elv-recovery/ElvIntakeRecord)
+    (:to :hodoki-elv-recovery/DataWipeAttestation)
+    (:foreign-key :hodoki-elv-recovery/entityId))
+
+  (relation :hodoki-elv-recovery/depollutionToDeconstructionReview
+    (:from :hodoki-elv-recovery/DepollutionAttestation)
+    (:to :hodoki-elv-recovery/SilenDeconstructionReview)
+    (:foreign-key :hodoki-elv-recovery/entityId))
+
+  (action :hodoki-elv-recovery/register-elv-intake
+    (:target :hodoki-elv-recovery/ElvIntakeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new end-of-life vehicle into the intake system, validating VIN format and initiating the intake audit workflow."))
+
+  (action :hodoki-elv-recovery/certify-depollution
+    (:target :hodoki-elv-recovery/DepollutionAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a depollution attestation after verifying F-gas capture ≥95%, PGM yield ≥95%, and battery handling completion."))
+
+  (action :hodoki-elv-recovery/catalog-harvested-part
+    (:target :hodoki-elv-recovery/PartsHarvestCatalog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adds a harvested part to the right-to-repair catalog with condition grading and provenance binder linkage."))
+
+  (action :hodoki-elv-recovery/attest-shred-output
+    (:target :hodoki-elv-recovery/ShredOutputAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Certifies the shred output with material recovery rate validation (≥95%) and seat textile recovery confirmation."))
+
+  (action :hodoki-elv-recovery/execute-data-wipe
+    (:target :hodoki-elv-recovery/DataWipeAttestation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates and records the mandatory data wipe procedure for onboard vehicle data systems."))
+
+  (action :hodoki-elv-recovery/approve-deconstruction-review
+    (:target :hodoki-elv-recovery/SilenDeconstructionReview)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approves a silent deconstruction review after validating catalyst recovery and emissions audit compliance."))
+
+)
