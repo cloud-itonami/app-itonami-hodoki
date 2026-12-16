@@ -15,6 +15,8 @@ export {
   DataWipeAttestation,
   DepollutionAttestation,
   ElvIntakeRecord,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   PartsHarvestCatalog,
   ShredOutputAttestation,
   SilenDeconstructionReview,

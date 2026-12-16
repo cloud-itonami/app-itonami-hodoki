@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace attestShredOutput {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    bodyShredRef: {
-      displayName: 'BodyShredRef';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -47,22 +47,40 @@ export namespace attestShredOutput {
       nullable: false;
       type: 'string';
     };
-    materialRecoveryRate: {
-      displayName: 'MaterialRecoveryRate';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    outputMassKg: {
+      displayName: 'OutputMassKg';
       multiplicity: false;
       nullable: false;
       type: 'double';
     };
-    seatTextileRecovered: {
-      displayName: 'SeatTextileRecovered';
+    recoveryRatePercent: {
+      displayName: 'RecoveryRatePercent';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    shredBatchId: {
+      displayName: 'ShredBatchId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     shredTimestamp: {
       displayName: 'ShredTimestamp';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
     updatedAt: {
@@ -80,10 +98,10 @@ export namespace attestShredOutput {
   };
 
   /**
-   * Certifies the shred output with material recovery rate validation (≥95%) and seat textile recovery confirmation.
+   * Records a certified shred output attestation with batch ID, mass balance, and recovery rate.
    */
   export interface Params {
-    readonly bodyShredRef: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,11 +113,17 @@ export namespace attestShredOutput {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly materialRecoveryRate: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly seatTextileRecovered?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly outputMassKg: ActionParam.PrimitiveType<'double'>;
 
-    readonly shredTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly recoveryRatePercent: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly shredBatchId: ActionParam.PrimitiveType<'string'>;
+
+    readonly shredTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace attestShredOutput {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Certifies the shred output with material recovery rate validation (≥95%) and seat textile recovery confirmation.
+     * Records a certified shred output attestation with batch ID, mass balance, and recovery rate.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: attestShredOutput.Params,
@@ -124,28 +148,31 @@ export namespace attestShredOutput {
 }
 
 /**
- * Certifies the shred output with material recovery rate validation (≥95%) and seat textile recovery confirmation.
+ * Records a certified shred output attestation with batch ID, mass balance, and recovery rate.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} bodyShredRef
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} materialRecoveryRate
- * @param {ActionParam.PrimitiveType<"boolean">} [seatTextileRecovered]
- * @param {ActionParam.PrimitiveType<"timestamp">} shredTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} outputMassKg
+ * @param {ActionParam.PrimitiveType<"double">} recoveryRatePercent
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} shredBatchId
+ * @param {ActionParam.PrimitiveType<"timestamp">} [shredTimestamp]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface attestShredOutput extends ActionDefinition<attestShredOutput.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'attestShredOutput';
-    description: 'Certifies the shred output with material recovery rate validation (≥95%) and seat textile recovery confirmation.';
+    description: 'Records a certified shred output attestation with batch ID, mass balance, and recovery rate.';
     displayName: 'Attest Shred Output';
     modifiedEntities: {
       ShredOutputAttestation: {

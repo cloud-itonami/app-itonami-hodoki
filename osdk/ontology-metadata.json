@@ -2,7 +2,7 @@
   "actionTypes": {
     "approve-deconstruction-review": {
       "apiName": "approve-deconstruction-review",
-      "description": "Approves a silent deconstruction review after validating catalyst recovery and emissions audit compliance.",
+      "description": "Approves or rejects a deconstruction review, setting disposition and regulatory compliance status.",
       "displayName": "Approve Deconstruction Review",
       "operations": [
         {
@@ -11,13 +11,13 @@
         }
       ],
       "parameters": {
-        "catalystRecoveryRef": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CatalystRecoveryRef",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -29,21 +29,21 @@
           "required": true,
           "typeClasses": []
         },
+        "disposition": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Disposition",
+          "required": true,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "emissionsAuditRef": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EmissionsAuditRef",
           "required": true,
           "typeClasses": []
         },
@@ -118,12 +118,30 @@
             }
           }
         },
-        "reviewApproved": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "regulatoryCompliant": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "ReviewApproved",
+          "displayName": "RegulatoryCompliant",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -133,6 +151,15 @@
           },
           "description": "",
           "displayName": "ReviewTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "reviewerId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewerId",
           "required": true,
           "typeClasses": []
         },
@@ -160,7 +187,7 @@
     },
     "attest-shred-output": {
       "apiName": "attest-shred-output",
-      "description": "Certifies the shred output with material recovery rate validation (≥95%) and seat textile recovery confirmation.",
+      "description": "Records a certified shred output attestation with batch ID, mass balance, and recovery rate.",
       "displayName": "Attest Shred Output",
       "operations": [
         {
@@ -169,13 +196,13 @@
         }
       ],
       "parameters": {
-        "bodyShredRef": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BodyShredRef",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -267,22 +294,49 @@
             }
           }
         },
-        "materialRecoveryRate": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "outputMassKg": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "MaterialRecoveryRate",
+          "displayName": "OutputMassKg",
           "required": true,
           "typeClasses": []
         },
-        "seatTextileRecovered": {
+        "recoveryRatePercent": {
           "dataType": {
-            "type": "boolean"
+            "type": "double"
           },
           "description": "",
-          "displayName": "SeatTextileRecovered",
+          "displayName": "RecoveryRatePercent",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
+          "typeClasses": []
+        },
+        "shredBatchId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ShredBatchId",
+          "required": true,
           "typeClasses": []
         },
         "shredTimestamp": {
@@ -291,7 +345,7 @@
           },
           "description": "",
           "displayName": "ShredTimestamp",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -318,7 +372,7 @@
     },
     "catalog-harvested-part": {
       "apiName": "catalog-harvested-part",
-      "description": "Adds a harvested part to the right-to-repair catalog with condition grading and provenance binder linkage.",
+      "description": "Adds a harvested part entry to the catalog with part number, condition grade, mass, and right-to-repair eligibility.",
       "displayName": "Catalog Harvested Part",
       "operations": [
         {
@@ -327,13 +381,13 @@
         }
       ],
       "parameters": {
-        "conditionGrade": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ConditionGrade",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -434,21 +488,57 @@
           "required": true,
           "typeClasses": []
         },
-        "partCategory": {
+        "harvestedMassKg": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "HarvestedMassKg",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PartCategory",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "partCondition": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PartCondition",
           "required": true,
           "typeClasses": []
         },
-        "provenanceBinderRef": {
+        "partNumber": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProvenanceBinderRef",
+          "displayName": "PartNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "rightToRepairEligible": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "RightToRepairEligible",
           "required": false,
           "typeClasses": []
         },
@@ -476,7 +566,7 @@
     },
     "certify-depollution": {
       "apiName": "certify-depollution",
-      "description": "Issues a depollution attestation after verifying F-gas capture ≥95%, PGM yield ≥95%, and battery handling completion.",
+      "description": "Creates a certified attestation confirming hazardous fluid removal from an ELV, binding validation digest to execution mode.",
       "displayName": "Certify Depollution",
       "operations": [
         {
@@ -485,22 +575,31 @@
         }
       ],
       "parameters": {
-        "attestationTimestamp": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "AttestationTimestamp",
-          "required": true,
-          "typeClasses": []
-        },
-        "batteryHandlingRef": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BatteryHandlingRef",
+          "displayName": "CanonicalTargetId",
           "required": false,
+          "typeClasses": []
+        },
+        "certificationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CertificationTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "certifiedBy": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CertifiedBy",
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -557,12 +656,12 @@
             }
           }
         },
-        "fgasCaptureRate": {
+        "fluidsRemoved": {
           "dataType": {
-            "type": "double"
+            "type": "integer"
           },
           "description": "",
-          "displayName": "FgasCaptureRate",
+          "displayName": "FluidsRemoved",
           "required": true,
           "typeClasses": []
         },
@@ -601,13 +700,22 @@
             }
           }
         },
-        "pgmYieldRate": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "PgmYieldRate",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -634,7 +742,7 @@
     },
     "execute-data-wipe": {
       "apiName": "execute-data-wipe",
-      "description": "Initiates and records the mandatory data wipe procedure for onboard vehicle data systems.",
+      "description": "Creates a data wipe attestation documenting secure erasure of onboard storage devices with compliance verification.",
       "displayName": "Execute Data Wipe",
       "operations": [
         {
@@ -643,12 +751,39 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "complianceVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ComplianceVerified",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "devicesWiped": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "DevicesWiped",
           "required": true,
           "typeClasses": []
         },
@@ -731,6 +866,24 @@
               }
             }
           }
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
         },
         "updatedAt": {
           "dataType": {
@@ -767,15 +920,6 @@
           "displayName": "WipeTimestamp",
           "required": true,
           "typeClasses": []
-        },
-        "wipeVerified": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "WipeVerified",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.execute-data-wipe",
@@ -783,7 +927,7 @@
     },
     "register-elv-intake": {
       "apiName": "register-elv-intake",
-      "description": "Registers a new end-of-life vehicle into the intake system, validating VIN format and initiating the intake audit workflow.",
+      "description": "Registers a new end-of-life vehicle into the disassembly pipeline with VIN, vehicle class, and mass estimate.",
       "displayName": "Register ELV Intake",
       "operations": [
         {
@@ -792,6 +936,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -799,6 +952,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "depollutionRequired": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "DepollutionRequired",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -817,6 +979,15 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
+          "typeClasses": []
+        },
+        "estimatedMassKg": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "EstimatedMassKg",
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -881,15 +1052,6 @@
             }
           }
         },
-        "intakeAuditPassed": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IntakeAuditPassed",
-          "required": false,
-          "typeClasses": []
-        },
         "intakeTimestamp": {
           "dataType": {
             "type": "timestamp"
@@ -899,13 +1061,22 @@
           "required": true,
           "typeClasses": []
         },
-        "modelYear": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ModelYear",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -926,6 +1097,15 @@
           "required": true,
           "typeClasses": []
         },
+        "vehicleClass": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "VehicleClass",
+          "required": true,
+          "typeClasses": []
+        },
         "vin": {
           "dataType": {
             "type": "string"
@@ -942,117 +1122,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-hodoki under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "DataWipeAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1065,7 +1237,7 @@
           "cardinality": "ONE",
           "displayName": "intakeRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ElvIntakeRecord.elv-intake-to-data-wipe.DataWipeAttestation",
+          "linkTypeRid": "ri.ElvIntakeRecord.elv-intake-requires-data-wipe.DataWipeAttestation",
           "objectTypeApiName": "ElvIntakeRecord",
           "status": "ACTIVE"
         }
@@ -1074,7 +1246,7 @@
         "aliases": [],
         "apiName": "DataWipeAttestation",
         "datasources": [],
-        "description": "Mandatory attestation that all onboard data (ECU, infotainment, telematics) has been securely wiped per religious-corp-ised data governance.",
+        "description": "Certified record confirming that all onboard data storage devices have been securely wiped in compliance with right-to-repair and privacy mandates.",
         "displayName": "Data Wipe Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1084,12 +1256,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DataWipeAttestation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "complianceVerified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ComplianceVerified",
+            "rid": "ri.DataWipeAttestation.complianceVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.DataWipeAttestation.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "devicesWiped": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DevicesWiped",
+            "rid": "ri.DataWipeAttestation.devicesWiped",
             "status": {
               "type": "active"
             },
@@ -1144,6 +1352,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DataWipeAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DataWipeAttestation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1191,18 +1423,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "wipeVerified": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "WipeVerified",
-            "rid": "ri.DataWipeAttestation.wipeVerified",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.DataWipeAttestation",
@@ -1214,7 +1434,7 @@
     "DepollutionAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1227,24 +1447,16 @@
           "cardinality": "ONE",
           "displayName": "intakeRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ElvIntakeRecord.elv-intake-to-depollution.DepollutionAttestation",
+          "linkTypeRid": "ri.ElvIntakeRecord.elv-intake-has-depollution.DepollutionAttestation",
           "objectTypeApiName": "ElvIntakeRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "harvestCatalogEntries",
+          "apiName": "shredOutputs",
           "cardinality": "MANY",
-          "displayName": "harvestCatalogEntries",
-          "linkTypeRid": "ri.DepollutionAttestation.depollution-to-parts-harvest.PartsHarvestCatalog",
-          "objectTypeApiName": "PartsHarvestCatalog",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "deconstructionReviews",
-          "cardinality": "MANY",
-          "displayName": "deconstructionReviews",
-          "linkTypeRid": "ri.DepollutionAttestation.depollution-to-deconstruction-review.SilenDeconstructionReview",
-          "objectTypeApiName": "SilenDeconstructionReview",
+          "displayName": "shredOutputs",
+          "linkTypeRid": "ri.DepollutionAttestation.depollution-precedes-shred.ShredOutputAttestation",
+          "objectTypeApiName": "ShredOutputAttestation",
           "status": "ACTIVE"
         }
       ],
@@ -1252,7 +1464,7 @@
         "aliases": [],
         "apiName": "DepollutionAttestation",
         "datasources": [],
-        "description": "Certifies that hazardous materials (F-gas, fluids, batteries) have been removed and captured per regulatory thresholds.",
+        "description": "Certified record confirming that hazardous fluids and materials have been removed from an ELV prior to shredding.",
         "displayName": "Depollution Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1262,24 +1474,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "attestationTimestamp": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "AttestationTimestamp",
-            "rid": "ri.DepollutionAttestation.attestationTimestamp",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DepollutionAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "batteryHandlingRef": {
+          "certificationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CertificationTimestamp",
+            "rid": "ri.DepollutionAttestation.certificationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "certifiedBy": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BatteryHandlingRef",
-            "rid": "ri.DepollutionAttestation.batteryHandlingRef",
+            "displayName": "CertifiedBy",
+            "rid": "ri.DepollutionAttestation.certifiedBy",
             "status": {
               "type": "active"
             },
@@ -1334,12 +1558,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fgasCaptureRate": {
+          "fluidsRemoved": {
             "dataType": {
-              "type": "double"
+              "type": "integer"
             },
-            "displayName": "FgasCaptureRate",
-            "rid": "ri.DepollutionAttestation.fgasCaptureRate",
+            "displayName": "FluidsRemoved",
+            "rid": "ri.DepollutionAttestation.fluidsRemoved",
             "status": {
               "type": "active"
             },
@@ -1358,12 +1582,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pgmYieldRate": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "PgmYieldRate",
-            "rid": "ri.DepollutionAttestation.pgmYieldRate",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DepollutionAttestation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DepollutionAttestation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1404,7 +1640,7 @@
     "ElvIntakeRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1416,16 +1652,51 @@
           "apiName": "depollutionAttestations",
           "cardinality": "MANY",
           "displayName": "depollutionAttestations",
-          "linkTypeRid": "ri.ElvIntakeRecord.elv-intake-to-depollution.DepollutionAttestation",
+          "linkTypeRid": "ri.ElvIntakeRecord.elv-intake-has-depollution.DepollutionAttestation",
           "objectTypeApiName": "DepollutionAttestation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "harvestedParts",
+          "cardinality": "MANY",
+          "displayName": "harvestedParts",
+          "linkTypeRid": "ri.ElvIntakeRecord.elv-intake-has-parts-harvest.PartsHarvestCatalog",
+          "objectTypeApiName": "PartsHarvestCatalog",
           "status": "ACTIVE"
         },
         {
           "apiName": "dataWipeAttestations",
           "cardinality": "MANY",
           "displayName": "dataWipeAttestations",
-          "linkTypeRid": "ri.ElvIntakeRecord.elv-intake-to-data-wipe.DataWipeAttestation",
+          "linkTypeRid": "ri.ElvIntakeRecord.elv-intake-requires-data-wipe.DataWipeAttestation",
           "objectTypeApiName": "DataWipeAttestation",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "governingReview",
+          "cardinality": "ONE",
+          "displayName": "governingReview",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SilenDeconstructionReview.silen-review-governs-intake.ElvIntakeRecord",
+          "objectTypeApiName": "SilenDeconstructionReview",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.elv-disassembly-recovery-to-repository-anchor.ElvIntakeRecord",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.elv-disassembly-recovery-to-canonical-parent.ElvIntakeRecord",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1433,7 +1704,7 @@
         "aliases": [],
         "apiName": "ElvIntakeRecord",
         "datasources": [],
-        "description": "Tracks an end-of-life vehicle arriving at the disassembly facility, including VIN, model year, and intake audit status.",
+        "description": "Canonical registration of an end-of-life vehicle entering the disassembly facility, carrying VIN, vehicle class, and intake timestamp.",
         "displayName": "ELV Intake Record",
         "icon": {
           "color": "#2D72D2",
@@ -1443,12 +1714,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ElvIntakeRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.ElvIntakeRecord.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "depollutionRequired": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "DepollutionRequired",
+            "rid": "ri.ElvIntakeRecord.depollutionRequired",
             "status": {
               "type": "active"
             },
@@ -1479,6 +1774,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "estimatedMassKg": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "EstimatedMassKg",
+            "rid": "ri.ElvIntakeRecord.estimatedMassKg",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1503,18 +1810,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "intakeAuditPassed": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IntakeAuditPassed",
-            "rid": "ri.ElvIntakeRecord.intakeAuditPassed",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "intakeTimestamp": {
             "dataType": {
               "type": "timestamp"
@@ -1527,12 +1822,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "modelYear": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ModelYear",
-            "rid": "ri.ElvIntakeRecord.modelYear",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ElvIntakeRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ElvIntakeRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1563,6 +1870,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "vehicleClass": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "VehicleClass",
+            "rid": "ri.ElvIntakeRecord.vehicleClass",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "vin": {
             "dataType": {
               "type": "string"
@@ -1585,7 +1904,7 @@
     "PartsHarvestCatalog": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1594,20 +1913,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "depollutionAttestation",
+          "apiName": "intakeRecord",
           "cardinality": "ONE",
-          "displayName": "depollutionAttestation",
+          "displayName": "intakeRecord",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DepollutionAttestation.depollution-to-parts-harvest.PartsHarvestCatalog",
-          "objectTypeApiName": "DepollutionAttestation",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "shredAttestations",
-          "cardinality": "MANY",
-          "displayName": "shredAttestations",
-          "linkTypeRid": "ri.PartsHarvestCatalog.parts-harvest-to-shred.ShredOutputAttestation",
-          "objectTypeApiName": "ShredOutputAttestation",
+          "linkTypeRid": "ri.ElvIntakeRecord.elv-intake-has-parts-harvest.PartsHarvestCatalog",
+          "objectTypeApiName": "ElvIntakeRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1615,7 +1926,7 @@
         "aliases": [],
         "apiName": "PartsHarvestCatalog",
         "datasources": [],
-        "description": "Right-to-repair parts catalog documenting harvested components, condition, and provenance for circular economy reuse.",
+        "description": "Inventory catalog of parts harvested from disassembled ELVs, tracking part identity, condition, and destination.",
         "displayName": "Parts Harvest Catalog",
         "icon": {
           "color": "#2D72D2",
@@ -1625,12 +1936,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "conditionGrade": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ConditionGrade",
-            "rid": "ri.PartsHarvestCatalog.conditionGrade",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PartsHarvestCatalog.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1709,24 +2020,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "partCategory": {
+          "harvestedMassKg": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "PartCategory",
-            "rid": "ri.PartsHarvestCatalog.partCategory",
+            "displayName": "HarvestedMassKg",
+            "rid": "ri.PartsHarvestCatalog.harvestedMassKg",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "provenanceBinderRef": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProvenanceBinderRef",
-            "rid": "ri.PartsHarvestCatalog.provenanceBinderRef",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PartsHarvestCatalog.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "partCondition": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PartCondition",
+            "rid": "ri.PartsHarvestCatalog.partCondition",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "partNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PartNumber",
+            "rid": "ri.PartsHarvestCatalog.partNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PartsHarvestCatalog.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rightToRepairEligible": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "RightToRepairEligible",
+            "rid": "ri.PartsHarvestCatalog.rightToRepairEligible",
             "status": {
               "type": "active"
             },
@@ -1767,7 +2126,7 @@
     "ShredOutputAttestation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1776,12 +2135,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "harvestCatalogEntry",
+          "apiName": "depollutionAttestation",
           "cardinality": "ONE",
-          "displayName": "harvestCatalogEntry",
+          "displayName": "depollutionAttestation",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.PartsHarvestCatalog.parts-harvest-to-shred.ShredOutputAttestation",
-          "objectTypeApiName": "PartsHarvestCatalog",
+          "linkTypeRid": "ri.DepollutionAttestation.depollution-precedes-shred.ShredOutputAttestation",
+          "objectTypeApiName": "DepollutionAttestation",
           "status": "ACTIVE"
         }
       ],
@@ -1789,7 +2148,7 @@
         "aliases": [],
         "apiName": "ShredOutputAttestation",
         "datasources": [],
-        "description": "Certifies the output of the shredding process, including material recovery rate and sorted fraction composition.",
+        "description": "Certified record of shredded ELV output, documenting mass balance and material fractions recovered.",
         "displayName": "Shred Output Attestation",
         "icon": {
           "color": "#2D72D2",
@@ -1799,12 +2158,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "bodyShredRef": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BodyShredRef",
-            "rid": "ri.ShredOutputAttestation.bodyShredRef",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ShredOutputAttestation.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1871,24 +2230,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "materialRecoveryRate": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "MaterialRecoveryRate",
-            "rid": "ri.ShredOutputAttestation.materialRecoveryRate",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ShredOutputAttestation.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "seatTextileRecovered": {
+          "outputMassKg": {
             "dataType": {
-              "type": "boolean"
+              "type": "double"
             },
-            "displayName": "SeatTextileRecovered",
-            "rid": "ri.ShredOutputAttestation.seatTextileRecovered",
+            "displayName": "OutputMassKg",
+            "rid": "ri.ShredOutputAttestation.outputMassKg",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recoveryRatePercent": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RecoveryRatePercent",
+            "rid": "ri.ShredOutputAttestation.recoveryRatePercent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ShredOutputAttestation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "shredBatchId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ShredBatchId",
+            "rid": "ri.ShredOutputAttestation.shredBatchId",
             "status": {
               "type": "active"
             },
@@ -1941,7 +2336,7 @@
     "SilenDeconstructionReview": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1950,12 +2345,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "depollutionAttestation",
-          "cardinality": "ONE",
-          "displayName": "depollutionAttestation",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.DepollutionAttestation.depollution-to-deconstruction-review.SilenDeconstructionReview",
-          "objectTypeApiName": "DepollutionAttestation",
+          "apiName": "governedIntakes",
+          "cardinality": "MANY",
+          "displayName": "governedIntakes",
+          "linkTypeRid": "ri.SilenDeconstructionReview.silen-review-governs-intake.ElvIntakeRecord",
+          "objectTypeApiName": "ElvIntakeRecord",
           "status": "ACTIVE"
         }
       ],
@@ -1963,8 +2357,8 @@
         "aliases": [],
         "apiName": "SilenDeconstructionReview",
         "datasources": [],
-        "description": "Review record for silent (non-visible) deconstruction steps including catalyst recovery and emissions audit compliance.",
-        "displayName": "Silent Deconstruction Review",
+        "description": "Governance review record for deconstruction decisions, capturing reviewer identity, disposition, and regulatory compliance status.",
+        "displayName": "Silen Deconstruction Review",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1973,12 +2367,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "catalystRecoveryRef": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CatalystRecoveryRef",
-            "rid": "ri.SilenDeconstructionReview.catalystRecoveryRef",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SilenDeconstructionReview.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1997,24 +2391,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "egressPermitted": {
+          "disposition": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "EgressPermitted",
-            "rid": "ri.SilenDeconstructionReview.egressPermitted",
+            "displayName": "Disposition",
+            "rid": "ri.SilenDeconstructionReview.disposition",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "emissionsAuditRef": {
+          "egressPermitted": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "EmissionsAuditRef",
-            "rid": "ri.SilenDeconstructionReview.emissionsAuditRef",
+            "displayName": "EgressPermitted",
+            "rid": "ri.SilenDeconstructionReview.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -2057,12 +2451,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reviewApproved": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SilenDeconstructionReview.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "regulatoryCompliant": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "ReviewApproved",
-            "rid": "ri.SilenDeconstructionReview.reviewApproved",
+            "displayName": "RegulatoryCompliant",
+            "rid": "ri.SilenDeconstructionReview.regulatoryCompliant",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SilenDeconstructionReview.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2075,6 +2493,18 @@
             },
             "displayName": "ReviewTimestamp",
             "rid": "ri.SilenDeconstructionReview.reviewTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewerId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewerId",
+            "rid": "ri.SilenDeconstructionReview.reviewerId",
             "status": {
               "type": "active"
             },
@@ -2111,54 +2541,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "elvDisassemblyRecoveryGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "elvDisassemblyRecoveryGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.elv-disassembly-recovery-to-repository-anchor.ElvIntakeRecord",
+          "objectTypeApiName": "ElvIntakeRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "elvDisassemblyRecoveryDomainItems",
+          "cardinality": "MANY",
+          "displayName": "elvDisassemblyRecoveryDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.elv-disassembly-recovery-to-canonical-parent.ElvIntakeRecord",
+          "objectTypeApiName": "ElvIntakeRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiHodoki",
-    "description": "End-of-life vehicle disassembly and materials recovery ontology tracking intake, depollution, parts harvest, shred, and attestation workflows with mandatory data-wipe and circular economy compliance.",
+    "description": "End-of-life vehicle disassembly and materials recovery ontology governing intake, depollution, parts harvest, shred, and certified data-wipe attestation across the hodoki Tier-B actor pipeline.",
     "displayName": "Hodoki ELV Disassembly & Materials Recovery",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hodoki-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

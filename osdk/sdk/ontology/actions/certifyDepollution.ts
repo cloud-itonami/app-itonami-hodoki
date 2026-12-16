@@ -11,16 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace certifyDepollution {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    attestationTimestamp: {
-      displayName: 'AttestationTimestamp';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    certificationTimestamp: {
+      displayName: 'CertificationTimestamp';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    batteryHandlingRef: {
-      displayName: 'BatteryHandlingRef';
+    certifiedBy: {
+      displayName: 'CertifiedBy';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -47,11 +53,11 @@ export namespace certifyDepollution {
       nullable: false;
       type: 'string';
     };
-    fgasCaptureRate: {
-      displayName: 'FgasCaptureRate';
+    fluidsRemoved: {
+      displayName: 'FluidsRemoved';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'integer';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -59,11 +65,17 @@ export namespace certifyDepollution {
       nullable: false;
       type: 'string';
     };
-    pgmYieldRate: {
-      displayName: 'PgmYieldRate';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,12 +92,14 @@ export namespace certifyDepollution {
   };
 
   /**
-   * Issues a depollution attestation after verifying F-gas capture ≥95%, PGM yield ≥95%, and battery handling completion.
+   * Creates a certified attestation confirming hazardous fluid removal from an ELV, binding validation digest to execution mode.
    */
   export interface Params {
-    readonly attestationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly batteryHandlingRef?: ActionParam.PrimitiveType<'string'> | null;
+    readonly certificationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly certifiedBy: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,11 +109,13 @@ export namespace certifyDepollution {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fgasCaptureRate: ActionParam.PrimitiveType<'double'>;
+    readonly fluidsRemoved: ActionParam.PrimitiveType<'integer'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly pgmYieldRate: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace certifyDepollution {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Issues a depollution attestation after verifying F-gas capture ≥95%, PGM yield ≥95%, and battery handling completion.
+     * Creates a certified attestation confirming hazardous fluid removal from an ELV, binding validation digest to execution mode.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: certifyDepollution.Params,
@@ -124,28 +140,30 @@ export namespace certifyDepollution {
 }
 
 /**
- * Issues a depollution attestation after verifying F-gas capture ≥95%, PGM yield ≥95%, and battery handling completion.
+ * Creates a certified attestation confirming hazardous fluid removal from an ELV, binding validation digest to execution mode.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} attestationTimestamp
- * @param {ActionParam.PrimitiveType<"string">} [batteryHandlingRef]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} certificationTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} certifiedBy
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"double">} fgasCaptureRate
+ * @param {ActionParam.PrimitiveType<"integer">} fluidsRemoved
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} pgmYieldRate
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface certifyDepollution extends ActionDefinition<certifyDepollution.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'certifyDepollution';
-    description: 'Issues a depollution attestation after verifying F-gas capture ≥95%, PGM yield ≥95%, and battery handling completion.';
+    description: 'Creates a certified attestation confirming hazardous fluid removal from an ELV, binding validation digest to execution mode.';
     displayName: 'Certify Depollution';
     modifiedEntities: {
       DepollutionAttestation: {

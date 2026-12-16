@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DepollutionAttestation } from './DepollutionAttestation.js';
-import type { ShredOutputAttestation } from './ShredOutputAttestation.js';
+import type { ElvIntakeRecord } from './ElvIntakeRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +17,33 @@ import type {
 
 export namespace PartsHarvestCatalog {
   export type PropertyKeys =
-    | 'conditionGrade'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'harvestedMassKg'
     | 'harvestTimestamp'
-    | 'partCategory'
-    | 'provenanceBinderRef'
+    | 'ontologyVerificationState'
+    | 'partCondition'
+    | 'partNumber'
+    | 'repositoryAnchorId'
+    | 'rightToRepairEligible'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly depollutionAttestation: $SingleLinkAccessor<DepollutionAttestation>;
-    readonly shredAttestations: ShredOutputAttestation.ObjectSet;
+    readonly intakeRecord: $SingleLinkAccessor<ElvIntakeRecord>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConditionGrade'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly conditionGrade: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,21 +77,45 @@ export namespace PartsHarvestCatalog {
     /**
      *   property status: active
      *
+     *   display name: 'HarvestedMassKg'
+     */
+    readonly harvestedMassKg: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'HarvestTimestamp'
      */
     readonly harvestTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PartCategory'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly partCategory: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProvenanceBinderRef'
+     *   display name: 'PartCondition'
      */
-    readonly provenanceBinderRef: $PropType['string'] | undefined;
+    readonly partCondition: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PartNumber'
+     */
+    readonly partNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RightToRepairEligible'
+     */
+    readonly rightToRepairEligible: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +158,7 @@ export interface PartsHarvestCatalog extends $ObjectTypeDefinition {
     strictProps: PartsHarvestCatalog.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PartsHarvestCatalog';
-    description: 'Right-to-repair parts catalog documenting harvested components, condition, and provenance for circular economy reuse.';
+    description: 'Inventory catalog of parts harvested from disassembled ELVs, tracking part identity, condition, and destination.';
     displayName: 'Parts Harvest Catalog';
     icon: {
       type: 'blueprint';
@@ -141,14 +167,13 @@ export interface PartsHarvestCatalog extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      depollutionAttestation: $ObjectMetadata.Link<DepollutionAttestation, false>;
-      shredAttestations: $ObjectMetadata.Link<ShredOutputAttestation, true>;
+      intakeRecord: $ObjectMetadata.Link<ElvIntakeRecord, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +182,9 @@ export interface PartsHarvestCatalog extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ConditionGrade'
+       *   display name: 'CanonicalTargetId'
        */
-      conditionGrade: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,21 +218,45 @@ export interface PartsHarvestCatalog extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'HarvestedMassKg'
+       */
+      harvestedMassKg: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'HarvestTimestamp'
        */
       harvestTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PartCategory'
+       *   display name: 'OntologyVerificationState'
        */
-      partCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProvenanceBinderRef'
+       *   display name: 'PartCondition'
        */
-      provenanceBinderRef: $PropertyDef<'string', 'nullable', 'single'>;
+      partCondition: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PartNumber'
+       */
+      partNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RightToRepairEligible'
+       */
+      rightToRepairEligible: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *

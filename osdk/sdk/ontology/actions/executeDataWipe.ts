@@ -11,11 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace executeDataWipe {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    complianceVerified: {
+      displayName: 'ComplianceVerified';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    devicesWiped: {
+      displayName: 'DevicesWiped';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -39,6 +57,18 @@ export namespace executeDataWipe {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -65,19 +95,19 @@ export namespace executeDataWipe {
       nullable: false;
       type: 'timestamp';
     };
-    wipeVerified: {
-      displayName: 'WipeVerified';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
   };
 
   /**
-   * Initiates and records the mandatory data wipe procedure for onboard vehicle data systems.
+   * Creates a data wipe attestation documenting secure erasure of onboard storage devices with compliance verification.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly complianceVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly devicesWiped: ActionParam.PrimitiveType<'integer'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -87,6 +117,10 @@ export namespace executeDataWipe {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
@@ -94,14 +128,12 @@ export namespace executeDataWipe {
     readonly wipeMethod: ActionParam.PrimitiveType<'string'>;
 
     readonly wipeTimestamp: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly wipeVerified: ActionParam.PrimitiveType<'boolean'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Initiates and records the mandatory data wipe procedure for onboard vehicle data systems.
+     * Creates a data wipe attestation documenting secure erasure of onboard storage devices with compliance verification.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: executeDataWipe.Params,
@@ -116,27 +148,31 @@ export namespace executeDataWipe {
 }
 
 /**
- * Initiates and records the mandatory data wipe procedure for onboard vehicle data systems.
+ * Creates a data wipe attestation documenting secure erasure of onboard storage devices with compliance verification.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"boolean">} [complianceVerified]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"integer">} devicesWiped
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  * @param {ActionParam.PrimitiveType<"string">} wipeMethod
  * @param {ActionParam.PrimitiveType<"timestamp">} wipeTimestamp
- * @param {ActionParam.PrimitiveType<"boolean">} wipeVerified
  */
 export interface executeDataWipe extends ActionDefinition<executeDataWipe.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'executeDataWipe';
-    description: 'Initiates and records the mandatory data wipe procedure for onboard vehicle data systems.';
+    description: 'Creates a data wipe attestation documenting secure erasure of onboard storage devices with compliance verification.';
     displayName: 'Execute Data Wipe';
     modifiedEntities: {
       DataWipeAttestation: {

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DepollutionAttestation } from './DepollutionAttestation.js';
+import type { ElvIntakeRecord } from './ElvIntakeRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +17,32 @@ import type {
 
 export namespace SilenDeconstructionReview {
   export type PropertyKeys =
-    | 'catalystRecoveryRef'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'disposition'
     | 'egressPermitted'
-    | 'emissionsAuditRef'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'reviewApproved'
+    | 'ontologyVerificationState'
+    | 'regulatoryCompliant'
+    | 'repositoryAnchorId'
+    | 'reviewerId'
     | 'reviewTimestamp'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly depollutionAttestation: $SingleLinkAccessor<DepollutionAttestation>;
+    readonly governedIntakes: ElvIntakeRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CatalystRecoveryRef'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly catalystRecoveryRef: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,15 +52,15 @@ export namespace SilenDeconstructionReview {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'Disposition'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly disposition: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'EmissionsAuditRef'
+     *   display name: 'EgressPermitted'
      */
-    readonly emissionsAuditRef: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -79,9 +82,27 @@ export namespace SilenDeconstructionReview {
     /**
      *   property status: active
      *
-     *   display name: 'ReviewApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly reviewApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegulatoryCompliant'
+     */
+    readonly regulatoryCompliant: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewerId'
+     */
+    readonly reviewerId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,8 +151,8 @@ export interface SilenDeconstructionReview extends $ObjectTypeDefinition {
     strictProps: SilenDeconstructionReview.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SilenDeconstructionReview';
-    description: 'Review record for silent (non-visible) deconstruction steps including catalyst recovery and emissions audit compliance.';
-    displayName: 'Silent Deconstruction Review';
+    description: 'Governance review record for deconstruction decisions, capturing reviewer identity, disposition, and regulatory compliance status.';
+    displayName: 'Silen Deconstruction Review';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,13 +160,13 @@ export interface SilenDeconstructionReview extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      depollutionAttestation: $ObjectMetadata.Link<DepollutionAttestation, false>;
+      governedIntakes: $ObjectMetadata.Link<ElvIntakeRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +175,9 @@ export interface SilenDeconstructionReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CatalystRecoveryRef'
+       *   display name: 'CanonicalTargetId'
        */
-      catalystRecoveryRef: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,15 +187,15 @@ export interface SilenDeconstructionReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'Disposition'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      disposition: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EmissionsAuditRef'
+       *   display name: 'EgressPermitted'
        */
-      emissionsAuditRef: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +217,27 @@ export interface SilenDeconstructionReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReviewApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      reviewApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegulatoryCompliant'
+       */
+      regulatoryCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewerId'
+       */
+      reviewerId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

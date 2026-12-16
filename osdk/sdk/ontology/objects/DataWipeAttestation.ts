@@ -17,16 +17,20 @@ import type {
 
 export namespace DataWipeAttestation {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'complianceVerified'
     | 'createdAt'
+    | 'devicesWiped'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
     | 'wipeMethod'
-    | 'wipeTimestamp'
-    | 'wipeVerified';
+    | 'wipeTimestamp';
 
   export interface Links {
     readonly intakeRecord: $SingleLinkAccessor<ElvIntakeRecord>;
@@ -36,9 +40,27 @@ export namespace DataWipeAttestation {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ComplianceVerified'
+     */
+    readonly complianceVerified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DevicesWiped'
+     */
+    readonly devicesWiped: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -66,6 +88,18 @@ export namespace DataWipeAttestation {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -87,12 +121,6 @@ export namespace DataWipeAttestation {
      *   display name: 'WipeTimestamp'
      */
     readonly wipeTimestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WipeVerified'
-     */
-    readonly wipeVerified: $PropType['boolean'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -123,7 +151,7 @@ export interface DataWipeAttestation extends $ObjectTypeDefinition {
     strictProps: DataWipeAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DataWipeAttestation';
-    description: 'Mandatory attestation that all onboard data (ECU, infotainment, telematics) has been securely wiped per religious-corp-ised data governance.';
+    description: 'Certified record confirming that all onboard data storage devices have been securely wiped in compliance with right-to-repair and privacy mandates.';
     displayName: 'Data Wipe Attestation';
     icon: {
       type: 'blueprint';
@@ -132,10 +160,10 @@ export interface DataWipeAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       intakeRecord: $ObjectMetadata.Link<ElvIntakeRecord, false>;
@@ -147,9 +175,27 @@ export interface DataWipeAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ComplianceVerified'
+       */
+      complianceVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DevicesWiped'
+       */
+      devicesWiped: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,6 +223,18 @@ export interface DataWipeAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -198,12 +256,6 @@ export interface DataWipeAttestation extends $ObjectTypeDefinition {
        *   display name: 'WipeTimestamp'
        */
       wipeTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WipeVerified'
-       */
-      wipeVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
     };
     rid: 'ri.DataWipeAttestation';
     status: 'ACTIVE';
