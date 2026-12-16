@@ -2,7 +2,11 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { DepollutionAttestation } from './DepollutionAttestation.js';
+import type { PartsHarvestCatalog } from './PartsHarvestCatalog.js';
 import type { DataWipeAttestation } from './DataWipeAttestation.js';
+import type { SilenDeconstructionReview } from './SilenDeconstructionReview.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +22,50 @@ import type {
 
 export namespace ElvIntakeRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'depollutionRequired'
     | 'egressPermitted'
     | 'entityId'
+    | 'estimatedMassKg'
     | 'executionMode'
     | 'governanceStatus'
-    | 'intakeAuditPassed'
     | 'intakeTimestamp'
-    | 'modelYear'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest'
+    | 'vehicleClass'
     | 'vin';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly dataWipeAttestations: DataWipeAttestation.ObjectSet;
     readonly depollutionAttestations: DepollutionAttestation.ObjectSet;
+    readonly governingReview: $SingleLinkAccessor<SilenDeconstructionReview>;
+    readonly harvestedParts: PartsHarvestCatalog.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DepollutionRequired'
+     */
+    readonly depollutionRequired: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -57,6 +81,12 @@ export namespace ElvIntakeRecord {
     /**
      *   property status: active
      *
+     *   display name: 'EstimatedMassKg'
+     */
+    readonly estimatedMassKg: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -69,21 +99,21 @@ export namespace ElvIntakeRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IntakeAuditPassed'
-     */
-    readonly intakeAuditPassed: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'IntakeTimestamp'
      */
     readonly intakeTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ModelYear'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly modelYear: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,6 +126,12 @@ export namespace ElvIntakeRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VehicleClass'
+     */
+    readonly vehicleClass: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +168,7 @@ export interface ElvIntakeRecord extends $ObjectTypeDefinition {
     strictProps: ElvIntakeRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ElvIntakeRecord';
-    description: 'Tracks an end-of-life vehicle arriving at the disassembly facility, including VIN, model year, and intake audit status.';
+    description: 'Canonical registration of an end-of-life vehicle entering the disassembly facility, carrying VIN, vehicle class, and intake timestamp.';
     displayName: 'ELV Intake Record';
     icon: {
       type: 'blueprint';
@@ -141,14 +177,18 @@ export interface ElvIntakeRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       dataWipeAttestations: $ObjectMetadata.Link<DataWipeAttestation, true>;
       depollutionAttestations: $ObjectMetadata.Link<DepollutionAttestation, true>;
+      governingReview: $ObjectMetadata.Link<SilenDeconstructionReview, false>;
+      harvestedParts: $ObjectMetadata.Link<PartsHarvestCatalog, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +197,21 @@ export interface ElvIntakeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DepollutionRequired'
+       */
+      depollutionRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,6 +227,12 @@ export interface ElvIntakeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EstimatedMassKg'
+       */
+      estimatedMassKg: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -187,21 +245,21 @@ export interface ElvIntakeRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IntakeAuditPassed'
-       */
-      intakeAuditPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'IntakeTimestamp'
        */
       intakeTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ModelYear'
+       *   display name: 'OntologyVerificationState'
        */
-      modelYear: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,6 +272,12 @@ export interface ElvIntakeRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VehicleClass'
+       */
+      vehicleClass: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

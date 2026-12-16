@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PartsHarvestCatalog } from './PartsHarvestCatalog.js';
+import type { DepollutionAttestation } from './DepollutionAttestation.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,29 +17,32 @@ import type {
 
 export namespace ShredOutputAttestation {
   export type PropertyKeys =
-    | 'bodyShredRef'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'materialRecoveryRate'
-    | 'seatTextileRecovered'
+    | 'ontologyVerificationState'
+    | 'outputMassKg'
+    | 'recoveryRatePercent'
+    | 'repositoryAnchorId'
+    | 'shredBatchId'
     | 'shredTimestamp'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly harvestCatalogEntry: $SingleLinkAccessor<PartsHarvestCatalog>;
+    readonly depollutionAttestation: $SingleLinkAccessor<DepollutionAttestation>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BodyShredRef'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bodyShredRef: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,15 +76,33 @@ export namespace ShredOutputAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'MaterialRecoveryRate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly materialRecoveryRate: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SeatTextileRecovered'
+     *   display name: 'OutputMassKg'
      */
-    readonly seatTextileRecovered: $PropType['boolean'] | undefined;
+    readonly outputMassKg: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RecoveryRatePercent'
+     */
+    readonly recoveryRatePercent: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ShredBatchId'
+     */
+    readonly shredBatchId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface ShredOutputAttestation extends $ObjectTypeDefinition {
     strictProps: ShredOutputAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ShredOutputAttestation';
-    description: 'Certifies the output of the shredding process, including material recovery rate and sorted fraction composition.';
+    description: 'Certified record of shredded ELV output, documenting mass balance and material fractions recovered.';
     displayName: 'Shred Output Attestation';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface ShredOutputAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      harvestCatalogEntry: $ObjectMetadata.Link<PartsHarvestCatalog, false>;
+      depollutionAttestation: $ObjectMetadata.Link<DepollutionAttestation, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,9 +175,9 @@ export interface ShredOutputAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BodyShredRef'
+       *   display name: 'CanonicalTargetId'
        */
-      bodyShredRef: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,15 +211,33 @@ export interface ShredOutputAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MaterialRecoveryRate'
+       *   display name: 'OntologyVerificationState'
        */
-      materialRecoveryRate: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SeatTextileRecovered'
+       *   display name: 'OutputMassKg'
        */
-      seatTextileRecovered: $PropertyDef<'boolean', 'nullable', 'single'>;
+      outputMassKg: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RecoveryRatePercent'
+       */
+      recoveryRatePercent: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ShredBatchId'
+       */
+      shredBatchId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

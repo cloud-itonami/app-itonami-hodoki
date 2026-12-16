@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-hodoki
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.elvdisassemblyrecovery.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-hodoki")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 9500)
+    (:md/sha256 "5890c8a7c53f3fe63530910a2963a3719636d3bea06b5122da5e75580b7c3121"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MATURITY.md")
+    (:md/role :doc)
+    (:md/bytes 1521)
+    (:md/sha256 "e665f630739e5a8602e6f09f6a4d8cdd3613406705ff823e9da7583ab694bb9d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 8762)
+    (:md/sha256 "a68ab8b26551fd4c333ce7069b93becfa004d97340d524b87ebe0ac828493a38"))
+
+)

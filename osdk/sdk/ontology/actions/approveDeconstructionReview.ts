@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveDeconstructionReview {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    catalystRecoveryRef: {
-      displayName: 'CatalystRecoveryRef';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -23,17 +23,17 @@ export namespace approveDeconstructionReview {
       nullable: false;
       type: 'timestamp';
     };
+    disposition: {
+      displayName: 'Disposition';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    emissionsAuditRef: {
-      displayName: 'EmissionsAuditRef';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     entityId: {
       displayName: 'EntityId';
@@ -53,11 +53,29 @@ export namespace approveDeconstructionReview {
       nullable: false;
       type: 'string';
     };
-    reviewApproved: {
-      displayName: 'ReviewApproved';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    regulatoryCompliant: {
+      displayName: 'RegulatoryCompliant';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    reviewerId: {
+      displayName: 'ReviewerId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     reviewTimestamp: {
       displayName: 'ReviewTimestamp';
@@ -80,16 +98,16 @@ export namespace approveDeconstructionReview {
   };
 
   /**
-   * Approves a silent deconstruction review after validating catalyst recovery and emissions audit compliance.
+   * Approves or rejects a deconstruction review, setting disposition and regulatory compliance status.
    */
   export interface Params {
-    readonly catalystRecoveryRef: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+    readonly disposition: ActionParam.PrimitiveType<'string'>;
 
-    readonly emissionsAuditRef: ActionParam.PrimitiveType<'string'>;
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -97,7 +115,13 @@ export namespace approveDeconstructionReview {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly reviewApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly regulatoryCompliant?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly reviewerId: ActionParam.PrimitiveType<'string'>;
 
     readonly reviewTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,7 +133,7 @@ export namespace approveDeconstructionReview {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Approves a silent deconstruction review after validating catalyst recovery and emissions audit compliance.
+     * Approves or rejects a deconstruction review, setting disposition and regulatory compliance status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveDeconstructionReview.Params,
@@ -124,20 +148,23 @@ export namespace approveDeconstructionReview {
 }
 
 /**
- * Approves a silent deconstruction review after validating catalyst recovery and emissions audit compliance.
+ * Approves or rejects a deconstruction review, setting disposition and regulatory compliance status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} catalystRecoveryRef
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} disposition
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} emissionsAuditRef
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [reviewApproved]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"boolean">} [regulatoryCompliant]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} reviewerId
  * @param {ActionParam.PrimitiveType<"timestamp">} reviewTimestamp
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +172,7 @@ export namespace approveDeconstructionReview {
 export interface approveDeconstructionReview extends ActionDefinition<approveDeconstructionReview.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveDeconstructionReview';
-    description: 'Approves a silent deconstruction review after validating catalyst recovery and emissions audit compliance.';
+    description: 'Approves or rejects a deconstruction review, setting disposition and regulatory compliance status.';
     displayName: 'Approve Deconstruction Review';
     modifiedEntities: {
       SilenDeconstructionReview: {

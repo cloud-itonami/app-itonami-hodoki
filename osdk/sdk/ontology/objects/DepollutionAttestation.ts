@@ -2,8 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ElvIntakeRecord } from './ElvIntakeRecord.js';
-import type { PartsHarvestCatalog } from './PartsHarvestCatalog.js';
-import type { SilenDeconstructionReview } from './SilenDeconstructionReview.js';
+import type { ShredOutputAttestation } from './ShredOutputAttestation.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,37 +18,44 @@ import type {
 
 export namespace DepollutionAttestation {
   export type PropertyKeys =
-    | 'attestationTimestamp'
-    | 'batteryHandlingRef'
+    | 'canonicalTargetId'
+    | 'certificationTimestamp'
+    | 'certifiedBy'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fgasCaptureRate'
+    | 'fluidsRemoved'
     | 'governanceStatus'
-    | 'pgmYieldRate'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly deconstructionReviews: SilenDeconstructionReview.ObjectSet;
-    readonly harvestCatalogEntries: PartsHarvestCatalog.ObjectSet;
     readonly intakeRecord: $SingleLinkAccessor<ElvIntakeRecord>;
+    readonly shredOutputs: ShredOutputAttestation.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AttestationTimestamp'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly attestationTimestamp: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatteryHandlingRef'
+     *   display name: 'CertificationTimestamp'
      */
-    readonly batteryHandlingRef: $PropType['string'] | undefined;
+    readonly certificationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CertifiedBy'
+     */
+    readonly certifiedBy: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,9 +83,9 @@ export namespace DepollutionAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'FgasCaptureRate'
+     *   display name: 'FluidsRemoved'
      */
-    readonly fgasCaptureRate: $PropType['double'] | undefined;
+    readonly fluidsRemoved: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -89,9 +95,15 @@ export namespace DepollutionAttestation {
     /**
      *   property status: active
      *
-     *   display name: 'PgmYieldRate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly pgmYieldRate: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -134,7 +146,7 @@ export interface DepollutionAttestation extends $ObjectTypeDefinition {
     strictProps: DepollutionAttestation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DepollutionAttestation';
-    description: 'Certifies that hazardous materials (F-gas, fluids, batteries) have been removed and captured per regulatory thresholds.';
+    description: 'Certified record confirming that hazardous fluids and materials have been removed from an ELV prior to shredding.';
     displayName: 'Depollution Attestation';
     icon: {
       type: 'blueprint';
@@ -143,15 +155,14 @@ export interface DepollutionAttestation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      deconstructionReviews: $ObjectMetadata.Link<SilenDeconstructionReview, true>;
-      harvestCatalogEntries: $ObjectMetadata.Link<PartsHarvestCatalog, true>;
       intakeRecord: $ObjectMetadata.Link<ElvIntakeRecord, false>;
+      shredOutputs: $ObjectMetadata.Link<ShredOutputAttestation, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -160,15 +171,21 @@ export interface DepollutionAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AttestationTimestamp'
+       *   display name: 'CanonicalTargetId'
        */
-      attestationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatteryHandlingRef'
+       *   display name: 'CertificationTimestamp'
        */
-      batteryHandlingRef: $PropertyDef<'string', 'nullable', 'single'>;
+      certificationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CertifiedBy'
+       */
+      certifiedBy: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +213,9 @@ export interface DepollutionAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FgasCaptureRate'
+       *   display name: 'FluidsRemoved'
        */
-      fgasCaptureRate: $PropertyDef<'double', 'nullable', 'single'>;
+      fluidsRemoved: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,9 +225,15 @@ export interface DepollutionAttestation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PgmYieldRate'
+       *   display name: 'OntologyVerificationState'
        */
-      pgmYieldRate: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
